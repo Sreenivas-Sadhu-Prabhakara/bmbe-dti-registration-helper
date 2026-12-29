@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>BMBE &amp; DTI registration helper (Philippines) · Open MSME</title>
+  <meta name="description" content="A free, guided checklist and document-pack builder for DTI business-name registration and the BMBE income-tax exemption — fees, eligibility and the steps, for micro businesses in the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="BMBE &amp; DTI registration helper · Open MSME">
+  <meta property="og:description" content="Guided steps, fees and BMBE eligibility for registering a micro business in the Philippines — a checklist you can print as a document pack.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">BMBE &amp; DTI</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Philippines · Micro business registration</div>
+        <h1>BMBE &amp; DTI registration helper</h1>
+        <p class="lede">A guided checklist and document-pack builder for registering your business name with the DTI and applying for the BMBE income-tax exemption — with the fees, eligibility and steps laid out plainly.</p>
+        <div class="who">
+          <span class="pill">Dressmakers · home weavers · OTOP sellers</span>
+          <span class="pill">Micro &amp; small businesses</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note" role="note">
+        <strong>This is a guide, not a government service.</strong> It does not register you, grant the BMBE
+        exemption, or make you compliant — only the DTI, your LGU and the BIR do. Fees and limits are shown
+        as of <span id="asof">22 December 2026</span>; the step requirements are this tool's own compiled
+        list. Confirm the current figures and requirements on each agency's own page before you file.
+      </div>
+
+      <div class="cols calc">
+        <section class="card">
+          <h2>Your business</h2>
+
+          <div class="field">
+            <label for="scope">DTI business-name scope <span class="hint">where you want the name protected</span></label>
+            <div class="inp">
+              <select id="scope">
+                <option value="barangay">Barangay — ₱200</option>
+                <option value="city" selected>City or municipality — ₱500</option>
+                <option value="region">Region — ₱1,000</option>
+                <option value="national">National — ₱2,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Registration type</label>
+            <div class="seg" role="group" aria-label="Registration type">
+              <button type="button" data-late="new" aria-pressed="true">New / on-time renewal</button>
+              <button type="button" data-late="late" aria-pressed="false">Late renewal (within 90 days)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="assets">Total business assets <span class="hint">excluding the land</span></label>
+            <div class="inp has-pre">
+              <span class="pre">₱</span>
+              <input type="number" id="assets" min="0" step="1000" inputmode="decimal" placeholder="e.g. 2500000">
+            </div>
+            <p class="microcopy" id="assets-help">Cash, equipment, inventory, receivables — everything except the land it sits on. Used for the BMBE ₱3,000,000 test.</p>
+          </div>
+
+          <div class="field">
+            <label for="gross">Expected annual gross sales <span class="hint">optional — for your BIR taxpayer size</span></label>
+            <div class="inp has-pre">
+              <span class="pre">₱</span>
+              <input type="number" id="gross" min="0" step="1000" inputmode="decimal" placeholder="e.g. 1800000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="profession">Is the business the practice of a licensed profession?
+              <span class="hint">doctor, lawyer, CPA, engineer, etc.</span></label>
+            <div class="inp">
+              <select id="profession">
+                <option value="no" selected>No — it is a trade or service business</option>
+                <option value="yes">Yes — it is licensed professional services</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="chk">
+              <input type="checkbox" id="wantbmbe" checked>
+              I want to apply for the BMBE income-tax exemption
+            </label>
+          </div>
+
+          <div class="field">
+            <label for="regdate">Registration / renewal date <span class="hint">optional — to work out renewal dates</span></label>
+            <div class="inp">
+              <input type="date" id="regdate">
+            </div>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>What this means for you</h2>
+
+          <div class="result-primary">
+            <div class="k">Estimated DTI business-name fee</div>
+            <div class="v" id="fee-main">—</div>
+            <div class="sub" id="fee-sub">—</div>
+          </div>
+
+          <table class="breakdown" aria-label="Fee breakdown">
+            <tbody>
+              <tr><td id="fee-terr-label">Registration fee</td><td class="num" id="fee-terr">—</td></tr>
+              <tr><td>Documentary stamp tax</td><td class="num" id="fee-dst">—</td></tr>
+              <tr id="fee-sur-row" hidden><td>Late-renewal surcharge (50%)</td><td class="num" id="fee-sur">—</td></tr>
+              <tr class="total"><td>Total at the DTI</td><td class="num" id="fee-total">—</td></tr>
+            </tbody>
+          </table>
+
+          <div class="verdict" id="bmbe-verdict">
+            <div class="vhead"><span class="vlabel">BMBE eligibility</span></div>
+            <p class="vbody" id="bmbe-body">Enter your total assets to check the ₱3,000,000 test.</p>
+            <p class="vrule" id="bmbe-rule"></p>
+          </div>
+
+          <div class="verdict" id="size-verdict" hidden>
+            <div class="vhead"><span class="vlabel">BIR taxpayer size</span></div>
+            <p class="vbody" id="size-body">—</p>
+            <p class="vrule" id="size-rule"></p>
+          </div>
+
+          <div class="verdict" id="renew-verdict" hidden>
+            <div class="vhead"><span class="vlabel">Renewal dates</span></div>
+            <p class="vbody" id="renew-body">—</p>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save document pack</button>
+            <button class="btn ghost" id="reset" type="button">Reset</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Your steps &amp; document pack</h2>
+        <p class="microcopy">Tick each item as you gather it. Progress is saved in <strong>this browser on this
+          device only</strong> — it is not shared to any other device, and nothing leaves your machine.
+          Each step links to the agency's own page: confirm the current requirements there.</p>
+        <div id="steps"></div>
+      </section>
+
+      <section class="prose">
+        <h2>How registration works</h2>
+        <p>A micro business in the Philippines usually registers in a set order: first the <strong>business name</strong>
+          with the DTI, then the <strong>local permits</strong> at the barangay and city hall, then the
+          <strong>BIR</strong> for tax and invoicing. The <strong>BMBE Certificate of Authority</strong>, which
+          frees your operating income from income tax, is applied for at a DTI <strong>Negosyo Center</strong> once
+          you have the earlier registrations.</p>
+        <p>The <strong>BMBE</strong> is open to an enterprise whose total assets — everything except the land —
+          are <strong>not more than ₱3,000,000</strong>. It does not cover services rendered by a licensed
+          professional. The certificate is valid <strong>2 years</strong> and is renewable. Being a BMBE also
+          exempts you from the minimum-wage law, but your workers still get SSS and PhilHealth coverage — check
+          the current wage orders at the <a href="https://nwpc.dole.gov.ph/">NWPC</a>.</p>
+        <p>Under the <strong>Ease of Paying Taxes Act (RA 11976)</strong> the <strong>Invoice</strong> — not an
+          Official Receipt — is now the document that supports a sale for tax, and the old annual ₱500 BIR
+          registration fee has been abolished. The same law sorts taxpayers by yearly gross sales:
+          micro below ₱3M, small ₱3M–₱20M, medium ₱20M–₱1B, large ₱1B and up.</p>
+
+        <details class="assumptions">
+          <summary>A worked example (made-up figures)</summary>
+          <p>A home dressmaker registers a <em>city-scope</em> business name, has <em>₱2,500,000</em> of assets
+            excluding her rented lot, and expects <em>₱1,800,000</em> in sales this year.</p>
+          <ul>
+            <li>DTI fee = ₱500 (city) + ₱30 documentary stamp tax = <strong>₱530</strong>.</li>
+            <li>BMBE: ₱2,500,000 is within the ₱3,000,000 limit, so she is <strong>within the asset test</strong> —
+              the Negosyo Center makes the final decision.</li>
+            <li>BIR taxpayer size: ₱1,800,000 is below ₱3M, so she is a <strong>Micro</strong> taxpayer.</li>
+          </ul>
+          <p>These numbers are illustrative only — start from your own figures.</p>
+        </details>
+
+        <details class="assumptions">
+          <summary>Rules, sources &amp; scope</summary>
+          <p>Fees, validity periods and the asset limit come from the figures below, checked on
+            <strong>22 December 2026</strong>. Where a figure may have changed since, confirm it on the agency page:</p>
+          <ul>
+            <li>DTI business-name fees (₱200 / ₱500 / ₱1,000 / ₱2,000), the ₱30 documentary stamp tax, the 50%
+              late-renewal surcharge and the 5-year validity — <a href="https://bnrs.dti.gov.ph/faq">bnrs.dti.gov.ph/faq</a>.</li>
+            <li>BMBE ₱3,000,000 asset limit (excluding land), 2-year validity and ₱1,000 maximum fee — RA 9178 as
+              amended by RA 10644 (<a href="https://lawphil.net/statutes/repacts/ra2014/ra_10644_2014.html">lawphil.net</a>).</li>
+            <li>Invoice as the sales document, the abolished annual ₱500 fee and the taxpayer-size thresholds — RA 11976,
+              Ease of Paying Taxes Act (<a href="https://lawphil.net/statutes/repacts/ra2024/ra_11976_2024.html">lawphil.net</a>).</li>
+          </ul>
+          <p><strong>What this tool does not do:</strong> it does not file anything for you, does not check whether a
+            business name is available, and does not decide your eligibility — the DTI Negosyo Center does. The step
+            requirements are a working guide compiled by this tool, not an official published checklist. No data leaves
+            your browser.</p>
+        </details>
+
+        <div class="note">Part of <strong>Open MSME</strong> — free, open-source tools for micro and small
+          businesses in India &amp; the Philippines. Confirm all fees, forms and requirements with the DTI, your
+          LGU and the BIR before filing.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
